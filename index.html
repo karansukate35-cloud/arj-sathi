@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROJECT X — अर्ज साथी</title>
+<meta name="description" content="महाराष्ट्र विद्यार्थी व उमेदवारांसाठी कागदपत्रे, अर्ज स्थिती, मुदती आणि बनावट जाहिरात तपासणी — मराठीत.">
+<style>
+:root{--navy:#071633;--navy2:#0d2450;--gold:#e8b84b;--bg:#f4f6fb;--card:#fff;--text:#14213d;--muted:#5b6b8c;--green:#14804a;--amber:#b7791f;--red:#c0392b;--line:#dbe3f2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:28px 18px 22px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}
+h1{margin:0;font-size:30px}.sub{color:#d7e2ff;margin-top:6px;line-height:1.6}
+.badge{display:inline-block;background:rgba(232,184,75,.18);color:var(--gold);border:1px solid rgba(232,184,75,.5);padding:4px 10px;border-radius:999px;font-size:13px;margin-bottom:10px}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0 4px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{padding:18px 0 50px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(7,22,51,.06)}
+.card h2,.card h3{margin-top:0}.muted{color:var(--muted);line-height:1.65}
+label{display:block;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+button.primary{background:var(--gold);border:0;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:14px}
+button.secondary{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:10px}
+button.danger{background:#fff;border:1px solid #f0c9c4;color:var(--red);padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:#fbfcff}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}
+.ok{background:#e6f4ec;color:var(--green)}.warn{background:#fff3d6;color:var(--amber)}.bad{background:#fdecea;color:var(--red)}
+.hidden{display:none}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.check input{width:auto;margin-top:4px}
+a{color:#1456c8}.small{font-size:13px}.result{font-size:20px;font-weight:900}
+footer{color:var(--muted);padding:24px 0 40px;line-height:1.7}
+@media(max-width:640px){h1{font-size:25px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="badge">PROJECT X • पहिली छोटी आवृत्ती</div>
+<h1>अर्ज साथी</h1>
+<div class="sub">कागदपत्रे तयार आहेत का? अर्जाची स्थिती म्हणजे काय? मुदत कधी आहे?<br>सर्व माहिती मराठीत. तुमचा डेटा फक्त तुमच्या फोनवर.</div>
+</div></header>
+
+<div class="wrap">
+<nav id="tabs">
+<button data-tab="home" class="active">मुख्य</button>
+<button data-tab="docs">कागदपत्रे</button>
+<button data-tab="status">स्थितीचा अर्थ</button>
+<button data-tab="dates">मुदती</button>
+<button data-tab="fraud">जाहिरात तपासा</button>
+<button data-tab="data">माझा डेटा</button>
+</nav>
+
+<main>
+<section id="tab-home">
+<div class="grid">
+<div class="card"><h2>आजचे चित्र</h2><p class="muted" id="summary">अजून माहिती नाही.</p></div>
+<div class="card"><h3>कागदपत्रे तपासा</h3><p class="muted">कोणते कागदपत्र तयार, संपणारे किंवा संपलेले आहे ते पहा.</p><button class="secondary" onclick="showTab('docs')">सुरू करा</button></div>
+<div class="card"><h3>स्थिती समजून घ्या</h3><p class="muted">“परत पाठवले”, “प्रलंबित”, “मंजूर” म्हणजे काय आणि पुढे काय करायचे.</p><button class="secondary" onclick="showTab('status')">पहा</button></div>
+<div class="card"><h3>बनावट जाहिरात?</h3><p class="muted">पैसे पाठवण्यापूर्वी धोका तपासा.</p><button class="secondary" onclick="showTab('fraud')">तपासा</button></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>गोपनीयता</h3><p class="muted">आम्ही आधार, OTP, अर्ज क्रमांक किंवा कागदपत्रांच्या प्रती मागत नाही. तुम्ही नोंदवलेली माहिती या ब्राउझरमध्येच राहते.</p></div>
+</section>
+
+<section id="tab-docs" class="hidden">
+<div class="card"><h2>माझी कागदपत्रे</h2>
+<p class="muted">फक्त प्रकार आणि तारखा नोंदवा. कागदपत्राचा क्रमांक किंवा प्रत नोंदवू नका.</p>
+<label>कागदपत्र प्रकार</label>
+<select id="docType">
+<option>उत्पन्न दाखला</option><option>रहिवासी दाखला</option><option>जात दाखला</option>
+<option>जात वैधता</option><option>नॉन-क्रिमी लेयर</option><option>EWS दाखला</option>
+<option>शैक्षणिक प्रमाणपत्र</option><option>इतर</option>
+</select>
+<label>जारी तारीख</label><input type="date" id="docIssue">
+<label>वैधता संपण्याची तारीख (असल्यास)</label><input type="date" id="docExpiry">
+<label>नोंद</label><input id="docNote" placeholder="उदा. गट क अर्जासाठी">
+<button class="primary" onclick="addDoc()">कागदपत्र जोडा</button>
+<div id="docList"></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>महत्त्वाची आठवण</h3><p class="muted">प्रत्येक भरतीची कागदपत्र अट वेगळी असू शकते. अंतिम निर्णयासाठी त्या भरतीची अधिकृत जाहिरातच तपासा.</p>
+<p class="small">अधिकृत स्रोत: <a href="https://mpsc.gov.in/" target="_blank" rel="noopener">MPSC</a> • तपासणी तारीख: 31 डिसेंबर 2026</p></div>
+</section>
+
+<section id="tab-status" class="hidden">
+<div class="card"><h2>अर्जाच्या स्थितीचा अर्थ</h2>
+<label>स्थिती निवडा</label>
+<select id="statusSelect" onchange="showStatus()">
+<option value="">— निवडा —</option>
+<option value="submitted">Submitted / सादर केला</option>
+<option value="sentback">Sent Back / परत पाठवला</option>
+<option value="pending">Pending / प्रलंबित</option>
+<option value="approved">Approved / मंजूर</option>
+<option value="undisbursed">Approved but Undisbursed / मंजूर पण पैसे नाही</option>
+<option value="rejected">Rejected / नाकारला</option>
+</select>
+<div id="statusResult"></div>
+<p class="small muted">ही सामान्य मार्गदर्शक माहिती आहे. तुमच्या योजनेचे नेमके नियम अधिकृत पोर्टलवर तपासा.</p>
+<p class="small">अधिकृत स्रोत: <a href="https://mahadbt.maharashtra.gov.in/" target="_blank" rel="noopener">MahaDBT</a> • तपासणी तारीख: 31 डिसेंबर 2026</p>
+</div>
+</section>
+
+<section id="tab-dates" class="hidden">
+<div class="card"><h2>मुदती</h2>
+<p class="muted">तुमच्या अर्जाची मुदत स्वतः नोंदवा. आम्ही अंदाजे तारीख दाखवत नाही.</p>
+<label>शीर्षक</label><input id="dateTitle" placeholder="उदा. गट क अर्ज शेवटची तारीख">
+<label>प्रकार</label><select id="dateType"><option>अर्ज</option><option>शुल्क</option><option>दुरुस्ती</option><option>अपील</option><option>इतर</option></select>
+<label>तारीख व वेळ</label><input type="datetime-local" id="dateWhen">
+<label>अधिकृत स्रोत दुवा (ऐच्छिक)</label><input id="dateSource" placeholder="https://...">
+<button class="primary" onclick="addDate()">मुदत जोडा</button>
+<div id="dateList"></div>
+</div>
+</section>
+
+<section id="tab-fraud" class="hidden">
+<div class="card"><h2>जाहिरात तपासा</h2>
+<p class="muted">जे संकेत दिसतात ते निवडा. हा निकाल धोका दाखवतो; कोणतीही जाहिरात “100% सुरक्षित” असल्याची हमी नाही.</p>
+<div id="fraudChecks"></div>
+<button class="primary" onclick="checkFraud()">धोका तपासा</button>
+<div id="fraudResult"></div>
+<p class="small muted">पैसे गेले असतील तर त्वरित 1930 वर कॉल करा किंवा cybercrime.gov.in वर तक्रार करा.</p>
+</div>
+</section>
+
+<section id="tab-data" class="hidden">
+<div class="card"><h2>माझा डेटा</h2>
+<p class="muted">डेटा या ब्राउझरमध्ये आहे. फोन बदलण्यापूर्वी निर्यात करा.</p>
+<button class="secondary" onclick="exportData()">डेटा निर्यात करा</button><br>
+<label>डेटा आयात करा</label><input type="file" accept="application/json" onchange="importData(event)">
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<button class="danger" onclick="deleteAll()">सर्व डेटा हटवा</button>
+</div>
+</section>
+</main>
+<footer>PROJECT X पहिली छोटी आवृत्ती • माहिती मार्गदर्शनासाठी आहे; अंतिम निर्णय अधिकृत जाहिरात/पोर्टलवरूनच घ्या.</footer>
+</div>
+
+<script>
+const KEY='projectx-arj-sathi-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"docs":[],"dates":[]}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function showTab(name){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+ ['home','docs','status','dates','fraud','data'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==name));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function daysUntil(dateStr){const today=new Date();today.setHours(0,0,0,0);const d=new Date(dateStr);d.setHours(0,0,0,0);return Math.round((d-today)/86400000)}
+function docStatus(doc){
+ if(!doc.expiry)return['warn','वैधता तारीख नाही'];
+ const d=daysUntil(doc.expiry);
+ if(d<0)return['bad','संपलेले'];
+ if(d<=30)return['warn',d+' दिवसांत संपणार'];
+ return['ok','तयार'];
+}
+function addDoc(){
+ const doc={id:Date.now(),type:$('docType').value,issue:$('docIssue').value,expiry:$('docExpiry').value,note:$('docNote').value.trim()};
+ state.docs.push(doc);save();$('docNote').value='';
+}
+function removeDoc(id){state.docs=state.docs.filter(d=>d.id!==id);save()}
+function addDate(){
+ if(!$('dateTitle').value.trim()||!$('dateWhen').value){alert('शीर्षक आणि तारीख भरा.');return}
+ state.dates.push({id:Date.now(),title:$('dateTitle').value.trim(),type:$('dateType').value,when:$('dateWhen').value,source:$('dateSource').value.trim()});
+ $('dateTitle').value='';$('dateSource').value='';save();
+}
+function removeDate(id){state.dates=state.dates.filter(d=>d.id!==id);save()}
+function calendarFile(item){
+ const dt=new Date(item.when);const pad=n=>String(n).padStart(2,'0');
+ const stamp=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','UID:'+item.id+'@projectx','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(dt),'SUMMARY:'+item.title,'DESCRIPTION:PROJECT X अर्ज साथी मुदत आठवण','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:उद्या मुदत आहे','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ download(new Blob([ics],{type:'text/calendar'}),'mudat-athavan.ics');
+}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+const statuses={
+ submitted:['अर्ज सादर झाला आहे','आता तपासणीची वाट पहा. पावती/नोंद जपून ठेवा आणि स्थिती नियमित तपासा.'],
+ sentback:['दुरुस्तीसाठी परत पाठवला आहे','हा नकार नाही. कारण वाचून चुकीची/अपुरी माहिती दुरुस्त करा आणि मुदतीत पुन्हा सादर करा.'],
+ pending:['तपासणी सुरू किंवा प्रतीक्षेत आहे','कोणाकडे प्रलंबित आहे ते पहा. मुदत जवळ असल्यास अधिकृत मदत मार्ग वापरा.'],
+ approved:['अर्ज मंजूर झाला आहे','पुढची पायरी, पैसे किंवा कागदपत्र पडताळणीची माहिती अधिकृत पोर्टलवर तपासा.'],
+ undisbursed:['मंजूर आहे, पण पैसे अजून गेलेले नाहीत','बँक तपशील, आधार संलग्नता आणि वितरण स्थिती अधिकृत पोर्टलवर तपासा.'],
+ rejected:['अर्ज नाकारला आहे','नकाराचे कारण वाचा. अपील/तक्रारीची मुदत असल्यास ती चुकवू नका.']
+};
+function showStatus(){
+ const v=$('statusSelect').value;if(!v){$('statusResult').innerHTML='';return}
+ const s=statuses[v];
+ $('statusResult').innerHTML=`<div class="item"><div class="result">${s[0]}</div><p class="muted">${s[1]}</p></div>`;
+}
+const fraudSignals=[
+ ['वैयक्तिक खात्यात किंवा UPI वर पैसे मागितले',3],
+ ['OTP, PIN किंवा पासवर्ड मागितला',3],
+ ['नोकरीची हमी दिली',3],
+ ['अधिकृत वेबसाइटवर जाहिरात सापडत नाही',2],
+ ['फक्त WhatsApp/Telegram वर संपर्क',2],
+ ['आजच पैसे भरा असा दबाव',2],
+ ['ईमेल/वेबसाइट नाव अधिकृत नावाशी जुळत नाही',2],
+ ['मूळ कागदपत्रे आधीच मागितली',1]
+];
+$('fraudChecks').innerHTML=fraudSignals.map((s,i)=>`<label class="check"><input type="checkbox" id="fraud${i}"><span>${s[0]}</span></label>`).join('');
+function checkFraud(){
+ let score=0;fraudSignals.forEach((s,i)=>{if($('fraud'+i).checked)score+=s[1]});
+ let level,cls,advice;
+ if(score>=5){level='जास्त धोका';cls='bad';advice='पैसे पाठवू नका. अधिकृत वेबसाइटवर जाहिरात तपासा.'}
+ else if(score>=2){level='मध्यम धोका';cls='warn';advice='थांबा आणि अधिकृत स्रोतावरून पडताळणी करा.'}
+ else{level='कमी धोका';cls='ok';advice='तरीही अधिकृत वेबसाइटवर जाहिरात तपासूनच पुढे जा.'}
+ $('fraudResult').innerHTML=`<div class="item"><span class="pill ${cls}">${level}</span><p class="muted">${advice}</p></div>`;
+}
+function exportData(){download(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),'project-x-data.json')}
+function importData(e){
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{const data=JSON.parse(t);if(!Array.isArray(data.docs)||!Array.isArray(data.dates))throw Error();state=data;save();alert('डेटा आयात झाला.')}).catch(()=>alert('ही फाइल बरोबर नाही.'));
+}
+function deleteAll(){if(confirm('सर्व डेटा हटवायचा का?')){state={docs:[],dates:[]};save();alert('डेटा हटवला.')}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const ready=state.docs.filter(d=>docStatus(d)[0]==='ok').length;
+ const warn=state.docs.filter(d=>docStatus(d)[0]==='warn').length;
+ const bad=state.docs.filter(d=>docStatus(d)[0]==='bad').length;
+ const next=[...state.dates].sort((a,b)=>new Date(a.when)-new Date(b.when)).find(d=>new Date(d.when)>=new Date());
+ $('summary').innerHTML=state.docs.length||state.dates.length
+  ? `कागदपत्रे: <b>${ready} तयार</b>, ${warn} लक्ष द्या, ${bad} संपलेली.<br>${next?'जवळची मुदत: <b>'+esc(next.title)+'</b> — '+new Date(next.when).toLocaleString('mr-IN'):'जवळची मुदत नोंदवलेली नाही.'}`
+  : 'अजून माहिती नाही. कागदपत्र किंवा मुदत जोडून सुरुवात करा.';
+ $('docList').innerHTML=state.docs.length?state.docs.map(d=>{const s=docStatus(d);return `<div class="item"><b>${esc(d.type)}</b> <span class="pill ${s[0]}">${s[1]}</span><p class="muted small">${d.issue?'जारी: '+d.issue+'<br>':''}${d.expiry?'वैधता: '+d.expiry+'<br>':''}${esc(d.note)}</p><button class="danger" onclick="removeDoc(${d.id})">हटवा</button></div>`}).join(''):'<p class="muted">अजून कागदपत्र नाही.</p>';
+ $('dateList').innerHTML=state.dates.length?[...state.dates].sort((a,b)=>new Date(a.when)-new Date(b.when)).map(d=>{
+  const diff=Math.ceil((new Date(d.when)-new Date())/86400000);
+  const label=diff<0?'मुदत संपली':diff===0?'आज मुदत':' '+diff+' दिवस बाकी';
+  const cls=diff<0?'bad':diff<=7?'warn':'ok';
+  return `<div class="item"><b>${esc(d.title)}</b> <span class="pill ${cls}">${label}</span><p class="muted small">${esc(d.type)} • ${new Date(d.when).toLocaleString('mr-IN')}${d.source?'<br><a href="'+esc(d.source)+'" target="_blank" rel="noopener">अधिकृत स्रोत</a>':''}</p><button class="secondary" onclick='calendarFile(${JSON.stringify(d)})'>कॅलेंडर आठवण</button> <button class="danger" onclick="removeDate(${d.id})">हटवा</button></div>`}).join(''):'<p class="muted">अजून मुदत नाही.</p>';
+}
+render();
+</script>
+</body>
+</html>
